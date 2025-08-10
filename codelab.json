@@ -1,0 +1,30 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2025-01-27T12:00:00+00:00",
+  "id": "dart-user-input-codelabs",
+  "duration": 30,
+  "title": "Dart User Input: Getting Data from Users",
+  "summary": "Learn how to get user input in Dart - strings, integers, and floating-point numbers",
+  "source": "dart-user-input-lesson.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "codelab",
+    "dart",
+    "programming",
+    "user-input"
+  ],
+  "tags": [
+    "dart",
+    "programming",
+    "user-input",
+    "stdin"
+  ],
+  "feedback": "https://github.com/your-repo",
+  "url": "dart-user-input-codelabs"
+} 

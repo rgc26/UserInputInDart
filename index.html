@@ -1,0 +1,534 @@
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Dart User Input: Getting Data from Users</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     #done, #arrow-back {
+        display: none !important;
+      }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="dart-user-input-codelabs"
+                  title="Dart User Input: Getting Data from Users"
+                  environment="web"
+                  feedback-link="https://github.com/your-repo">
+    
+      <google-codelab-step label="Overview" duration="5">
+        <p>User input is essential for creating interactive programs. In this codelab, you'll learn how to get input from users in Dart, including strings, integers, and floating-point numbers.</p>
+<p><strong>What you'll learn:</strong></p>
+<ul>
+<li>How to import the required package for user input</li>
+<li>Getting string input from users</li>
+<li>Getting integer input from users</li>
+<li>Getting floating-point input from users</li>
+<li>Handling different input types safely</li>
+</ul>
+<p><strong>Prerequisites:</strong></p>
+<ul>
+<li>Basic understanding of Dart syntax</li>
+<li>Knowledge of variables and data types</li>
+<li>A Dart development environment (command line, not DartPad)</li>
+</ul>
+<p><strong>What you'll build:</strong></p>
+<p>Throughout this codelab, you'll create interactive programs that take user input and process it in various ways.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Understanding User Input in Dart" duration="3">
+        <p>Before we dive into specific input types, let's understand the basics of user input in Dart.</p>
+<h2 is-upgraded>Why User Input?</h2>
+<p>Instead of writing hard-coded values, user input makes your programs dynamic and interactive. Users can provide data that your program can then process and respond to.</p>
+<h2 is-upgraded>Required Import</h2>
+<p>To get user input in Dart, you must import the <code>dart:io</code> package:</p>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+</code></pre>
+<h2 is-upgraded>Important Note</h2>
+<p><strong>⚠️ Important</strong>: You won't be able to take input from users using DartPad. You need to run your program from your computer's command line or IDE.</p>
+<h2 is-upgraded>Basic Input Flow</h2>
+<ol type="1">
+<li><strong>Prompt the user</strong> - Ask for input with a clear message</li>
+<li><strong>Get the input</strong> - Use <code>stdin.readLineSync()</code> to read user input</li>
+<li><strong>Process the input</strong> - Convert and use the input as needed</li>
+<li><strong>Provide feedback</strong> - Show the user what you received</li>
+</ol>
+<h2 is-upgraded>Input Types</h2>
+<p>Dart can handle different types of user input:</p>
+<ul>
+<li><strong>String input</strong> - Text data (names, addresses, descriptions)</li>
+<li><strong>Integer input</strong> - Whole numbers (10, 100, -800)</li>
+<li><strong>Floating-point input</strong> - Decimal numbers (10.5, 100.5, -800.9)</li>
+</ul>
+<p>Positive : Understanding user input is fundamental to creating interactive applications!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="String User Input" duration="8">
+        <p>String input is used for storing textual user input. This is perfect for getting names, addresses, descriptions, or any text-based information from users.</p>
+<h2 is-upgraded>Basic String Input</h2>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("Enter name:");
+  String? name = stdin.readLineSync();
+  print("The entered name is ${name}");
+}
+</code></pre>
+<h2 is-upgraded>Expected Output:</h2>
+<pre><code>Enter name:
+Raj Sharma
+The entered name is Raj Sharma
+</code></pre>
+<h2 is-upgraded>Understanding the Code</h2>
+<ol type="1">
+<li><strong><code>print("Enter name:")</code></strong> - Prompts the user for input</li>
+<li><strong><code>stdin.readLineSync()</code></strong> - Reads a line of text from the keyboard</li>
+<li><strong><code>String? name</code></strong> - Stores the input (note the <code>?</code> for null safety)</li>
+<li><strong><code>print("The entered name is ${name}")</code></strong> - Displays the result</li>
+</ol>
+<h2 is-upgraded>Enhanced String Input Example</h2>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("=== User Registration ===");
+  
+  print("Enter your first name:");
+  String? firstName = stdin.readLineSync();
+  
+  print("Enter your last name:");
+  String? lastName = stdin.readLineSync();
+  
+  print("Enter your email:");
+  String? email = stdin.readLineSync();
+  
+  print("\n=== Registration Summary ===");
+  print("Name: ${firstName} ${lastName}");
+  print("Email: ${email}");
+  
+  // Simple validation
+  if (firstName != null && lastName != null && email != null) {
+    print("Registration successful!");
+  } else {
+    print("Please provide all required information.");
+  }
+}
+</code></pre>
+<h2 is-upgraded>String Input Best Practices</h2>
+<ul>
+<li><strong>Clear prompts</strong>: Make your questions specific and clear</li>
+<li><strong>Handle null values</strong>: Always check if input is null before using it</li>
+<li><strong>Provide feedback</strong>: Show users what you received</li>
+<li><strong>Validate input</strong>: Check if the input meets your requirements</li>
+</ul>
+<p>Negative : Remember that string input can be null, so always handle null safety!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Integer User Input" duration="8">
+        <p>Integer input is used to get whole numbers from users. This is useful for ages, quantities, scores, or any numeric data without decimal points.</p>
+<h2 is-upgraded>Basic Integer Input</h2>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("Enter number:");
+  int? number = int.parse(stdin.readLineSync()!);
+  print("The entered number is ${number}");
+}
+</code></pre>
+<h2 is-upgraded>Expected Output:</h2>
+<pre><code>Enter number:
+50
+The entered number is 50
+</code></pre>
+<h2 is-upgraded>Understanding the Code</h2>
+<ol type="1">
+<li><strong><code>stdin.readLineSync()!</code></strong> - Gets string input and asserts it's not null</li>
+<li><strong><code>int.parse()</code></strong> - Converts the string to an integer</li>
+<li><strong><code>int? number</code></strong> - Stores the converted integer</li>
+</ol>
+<h2 is-upgraded>Safe Integer Input with Error Handling</h2>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("Enter your age:");
+  
+  try {
+    String? input = stdin.readLineSync();
+    if (input != null) {
+      int age = int.parse(input);
+      print("Your age is: $age");
+      
+      if (age >= 18) {
+        print("You are an adult.");
+      } else {
+        print("You are a minor.");
+      }
+    } else {
+      print("No input provided.");
+    }
+  } catch (e) {
+    print("Error: Please enter a valid number.");
+  }
+}
+</code></pre>
+<h2 is-upgraded>Advanced Integer Input Example</h2>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("=== Calculator ===");
+  
+  print("Enter first number:");
+  int? num1 = int.parse(stdin.readLineSync()!);
+  
+  print("Enter second number:");
+  int? num2 = int.parse(stdin.readLineSync()!);
+  
+  print("\n=== Results ===");
+  print("Addition: ${num1 + num2}");
+  print("Subtraction: ${num1 - num2}");
+  print("Multiplication: ${num1 * num2}");
+  print("Division: ${num1 / num2}");
+  print("Integer Division: ${num1 ~/ num2}");
+  print("Modulus: ${num1 % num2}");
+}
+</code></pre>
+<h2 is-upgraded>Integer Input Best Practices</h2>
+<ul>
+<li><strong>Error handling</strong>: Always use try-catch for parsing</li>
+<li><strong>Validation</strong>: Check if the number is within expected ranges</li>
+<li><strong>Clear prompts</strong>: Specify what type of number you expect</li>
+<li><strong>Null safety</strong>: Handle cases where input might be null</li>
+</ul>
+<p>Positive : Error handling is crucial when parsing user input!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Floating Point User Input" duration="8">
+        <p>Floating-point input is used to get decimal numbers from users. This is perfect for prices, measurements, scores with decimals, or any numeric data that includes decimal points.</p>
+<h2 is-upgraded>Basic Floating Point Input</h2>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("Enter a floating number:");
+  double number = double.parse(stdin.readLineSync()!);
+  print("The entered num is $number");
+}
+</code></pre>
+<h2 is-upgraded>Expected Output:</h2>
+<pre><code>Enter a floating number:
+55.5
+The entered num is 55.5
+</code></pre>
+<h2 is-upgraded>Understanding the Code</h2>
+<ol type="1">
+<li><strong><code>stdin.readLineSync()!</code></strong> - Gets string input and asserts it's not null</li>
+<li><strong><code>double.parse()</code></strong> - Converts the string to a double</li>
+<li><strong><code>double number</code></strong> - Stores the converted floating-point number</li>
+</ol>
+<h2 is-upgraded>Safe Floating Point Input</h2>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("Enter your height (in meters):");
+  
+  try {
+    String? input = stdin.readLineSync();
+    if (input != null) {
+      double height = double.parse(input);
+      print("Your height is: ${height}m");
+      
+      if (height > 2.0) {
+        print("You are very tall!");
+      } else if (height > 1.5) {
+        print("You have average height.");
+      } else {
+        print("You are shorter than average.");
+      }
+    } else {
+      print("No input provided.");
+    }
+  } catch (e) {
+    print("Error: Please enter a valid decimal number.");
+  }
+}
+</code></pre>
+<h2 is-upgraded>Advanced Floating Point Example</h2>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("=== Grade Calculator ===");
+  
+  print("Enter assignment score (0-100):");
+  double assignment = double.parse(stdin.readLineSync()!);
+  
+  print("Enter midterm score (0-100):");
+  double midterm = double.parse(stdin.readLineSync()!);
+  
+  print("Enter final exam score (0-100):");
+  double finalExam = double.parse(stdin.readLineSync()!);
+  
+  // Calculate weighted average
+  double finalGrade = (assignment * 0.3) + (midterm * 0.3) + (finalExam * 0.4);
+  
+  print("\n=== Results ===");
+  print("Assignment: ${assignment.toStringAsFixed(1)}%");
+  print("Midterm: ${midterm.toStringAsFixed(1)}%");
+  print("Final Exam: ${finalExam.toStringAsFixed(1)}%");
+  print("Final Grade: ${finalGrade.toStringAsFixed(1)}%");
+  
+  // Determine letter grade
+  String letterGrade;
+  if (finalGrade >= 90) {
+    letterGrade = "A";
+  } else if (finalGrade >= 80) {
+    letterGrade = "B";
+  } else if (finalGrade >= 70) {
+    letterGrade = "C";
+  } else if (finalGrade >= 60) {
+    letterGrade = "D";
+  } else {
+    letterGrade = "F";
+  }
+  
+  print("Letter Grade: $letterGrade");
+}
+</code></pre>
+<h2 is-upgraded>Floating Point Input Best Practices</h2>
+<ul>
+<li><strong>Precision</strong>: Use <code>toStringAsFixed()</code> to control decimal places</li>
+<li><strong>Validation</strong>: Check if values are within expected ranges</li>
+<li><strong>Error handling</strong>: Always use try-catch for parsing</li>
+<li><strong>Clear formatting</strong>: Show decimal places appropriately</li>
+</ul>
+<p>Negative : Always handle decimal precision carefully in financial calculations!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Practical Examples and Exercises" duration="6">
+        <p>Now let's put everything together with some practical examples that combine different types of user input.</p>
+<h2 is-upgraded>Example 1: Personal Information Form</h2>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("=== Personal Information Form ===");
+  
+  // String inputs
+  print("Enter your full name:");
+  String? name = stdin.readLineSync();
+  
+  print("Enter your city:");
+  String? city = stdin.readLineSync();
+  
+  // Integer input
+  print("Enter your age:");
+  int? age = int.parse(stdin.readLineSync()!);
+  
+  // Floating point input
+  print("Enter your height (in meters):");
+  double? height = double.parse(stdin.readLineSync()!);
+  
+  print("\n=== Summary ===");
+  print("Name: $name");
+  print("City: $city");
+  print("Age: $age");
+  print("Height: ${height}m");
+  
+  // Simple analysis
+  if (age != null && age >= 18) {
+    print("Status: Adult");
+  } else {
+    print("Status: Minor");
+  }
+}
+</code></pre>
+<h2 is-upgraded>Example 2: Simple Calculator</h2>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("=== Simple Calculator ===");
+  
+  print("Enter first number:");
+  double num1 = double.parse(stdin.readLineSync()!);
+  
+  print("Enter second number:");
+  double num2 = double.parse(stdin.readLineSync()!);
+  
+  print("Enter operation (+, -, *, /):");
+  String? operation = stdin.readLineSync();
+  
+  double result;
+  
+  switch (operation) {
+    case '+':
+      result = num1 + num2;
+      break;
+    case '-':
+      result = num1 - num2;
+      break;
+    case '*':
+      result = num1 * num2;
+      break;
+    case '/':
+      if (num2 != 0) {
+        result = num1 / num2;
+      } else {
+        print("Error: Cannot divide by zero!");
+        return;
+      }
+      break;
+    default:
+      print("Error: Invalid operation!");
+      return;
+  }
+  
+  print("Result: $result");
+}
+</code></pre>
+<h2 is-upgraded>Exercise: Temperature Converter</h2>
+<p>Create a program that converts temperatures between Celsius and Fahrenheit:</p>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("=== Temperature Converter ===");
+  
+  print("Enter temperature value:");
+  double temperature = double.parse(stdin.readLineSync()!);
+  
+  print("Enter unit (C for Celsius, F for Fahrenheit):");
+  String? unit = stdin.readLineSync()?.toUpperCase();
+  
+  if (unit == 'C') {
+    // Convert Celsius to Fahrenheit
+    double fahrenheit = (temperature * 9/5) + 32;
+    print("${temperature}°C = ${fahrenheit.toStringAsFixed(1)}°F");
+  } else if (unit == 'F') {
+    // Convert Fahrenheit to Celsius
+    double celsius = (temperature - 32) * 5/9;
+    print("${temperature}°F = ${celsius.toStringAsFixed(1)}°C");
+  } else {
+    print("Error: Invalid unit. Please enter C or F.");
+  }
+}
+</code></pre>
+<h2 is-upgraded>Challenge Exercise: Student Grade Tracker</h2>
+<p>Create a program that tracks multiple students and their grades:</p>
+<pre><code language="language-dart" class="language-dart">import 'dart:io';
+
+void main() {
+  print("=== Student Grade Tracker ===");
+  
+  print("Enter number of students:");
+  int numStudents = int.parse(stdin.readLineSync()!);
+  
+  List<Map<String, dynamic>> students = [];
+  
+  for (int i = 0; i < numStudents; i++) {
+    print("\n=== Student ${i + 1} ===");
+    
+    print("Enter student name:");
+    String? name = stdin.readLineSync();
+    
+    print("Enter student age:");
+    int? age = int.parse(stdin.readLineSync()!);
+    
+    print("Enter student grade (0-100):");
+    double? grade = double.parse(stdin.readLineSync()!);
+    
+    students.add({
+      'name': name,
+      'age': age,
+      'grade': grade,
+    });
+  }
+  
+  print("\n=== Student Summary ===");
+  double totalGrade = 0;
+  
+  for (var student in students) {
+    print("${student['name']} (Age: ${student['age']}) - Grade: ${student['grade']}%");
+    totalGrade += student['grade'];
+  }
+  
+  double averageGrade = totalGrade / students.length;
+  print("\nClass Average: ${averageGrade.toStringAsFixed(1)}%");
+}
+</code></pre>
+<p>Positive : These practical examples show how to combine different input types in real applications!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="5">
+        <p>Congratulations! You've successfully learned how to get user input in Dart. Let's recap what we covered:</p>
+<h2 is-upgraded>What You Learned</h2>
+<p>✅ <strong>String Input</strong>: Getting text data from users using <code>stdin.readLineSync()</code></p>
+<p>✅ <strong>Integer Input</strong>: Getting whole numbers using <code>int.parse(stdin.readLineSync()!)</code></p>
+<p>✅ <strong>Floating Point Input</strong>: Getting decimal numbers using <code>double.parse(stdin.readLineSync()!)</code></p>
+<p>✅ <strong>Error Handling</strong>: Using try-catch blocks to handle invalid input</p>
+<p>✅ <strong>Input Validation</strong>: Checking input values and providing appropriate feedback</p>
+<h2 is-upgraded>Key Takeaways</h2>
+<ol type="1">
+<li><strong>Import dart:io</strong>: Always import the required package for user input</li>
+<li><strong>Null Safety</strong>: Handle potential null values from user input</li>
+<li><strong>Error Handling</strong>: Use try-catch to handle parsing errors</li>
+<li><strong>Clear Prompts</strong>: Provide clear instructions to users</li>
+<li><strong>Input Validation</strong>: Check if input meets your requirements</li>
+</ol>
+<h2 is-upgraded>Important Notes</h2>
+<ul>
+<li><strong>DartPad Limitation</strong>: User input doesn't work in DartPad - use command line or IDE</li>
+<li><strong>Null Safety</strong>: Always handle potential null values</li>
+<li><strong>Type Conversion</strong>: Convert string input to appropriate data types</li>
+<li><strong>Error Handling</strong>: Always validate and handle errors gracefully</li>
+</ul>
+<h2 is-upgraded>Next Steps</h2>
+<ul>
+<li>Practice with more complex input scenarios</li>
+<li>Learn about input validation and sanitization</li>
+<li>Explore file input/output operations</li>
+<li>Build interactive console applications</li>
+</ul>
+<h2 is-upgraded>Additional Resources</h2>
+<ul>
+<li><a href="https://dart.dev/guides/language/language-tour" target="_blank">Dart Language Tour</a></li>
+<li><a href="https://dart.dev/guides" target="_blank">Dart Documentation</a></li>
+<li><a href="https://api.dart.dev/stable/dart-io/dart-io-library.html" target="_blank">Dart IO Library</a></li>
+</ul>
+<p>Positive : You now have a solid foundation in getting user input in Dart and can create interactive console applications!</p>
+<p><strong>Happy Coding! 🚀</strong></p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/demo.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/script.js"></script>
+
+</body>
+</html>
